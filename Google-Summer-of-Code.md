@@ -11,7 +11,11 @@ Related issues: [#321](https://github.com/fortran-lang/fpm/issues/321) [#35](htt
 
 ### Preprocessor support
 
-Related issues: [#308](https://github.com/fortran-lang/fpm/issues/308)
+Related issues:
+
+- [#78](https://github.com/fortran-lang/fpm/issues/78): support for third-party preprocessors (_e.g._ *fypp*)
+
+- [#308](https://github.com/fortran-lang/fpm/issues/308): Fortran-based smart code generation in *fpm*
 
 
 ### Extended Testing Support
