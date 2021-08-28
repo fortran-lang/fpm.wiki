@@ -22,16 +22,16 @@ Where `<arch>` is one of `i686` (mingw32), `x86_64` (mingw64), `ucrt-x86_64` (uc
 
 This package file will create a binary package for fpm 0.4.0, a few specialties of MSYS2's toolchain should be noted:
 
-1. All packages build against MinGW, *i.e.* for native Windows, are prefixed with `mingw-w64-`.
+ - All packages build against MinGW, *i.e.* for native Windows, are prefixed with `mingw-w64-`.
    Therefore, we define the variable `_realname` before with the actual package name.
-2. The variable `MINGW_PACKAGE_PREFIX`, `MINGW_PREFIX` and `CARCH` are defined by MSYS2's `makepkg`.
-3. The *arch* entry is always `'any'`, instead the *mingw_arch* is used to specify the MinGW backend.
+ - The variables `MINGW_PACKAGE_PREFIX`, `MINGW_PREFIX` and `CARCH` are defined by MSYS2's `makepkg`.
+ - The *arch* entry is always `'any'`, instead the *mingw_arch* is used to specify the MinGW backend.
    Available *mingw_arch* entries are `'mingw32'`, `'mingw64'`, `'ucrt64'`, `'clang32'` and `'clang64'`.
-4. The *pkgver* entry reflects the actual package version, while *pkgrel* is the build number (start counting from 1, reset at each release)
-5. The *pkgdesc* entry should contain `(mingw-w64)` for packages build against MinGW.
-6. The `build()` and `package()` function are the most important hooks to define for creating a package.
-7. Always add a comment line with yourself as maintainer to the `PKGBUILD`
-8. For building Fortran packages you have to have `"${MINGW_PACKAGE_PREFIX}-gcc-fortran"` in your *makedepends* entries and both `"${MINGW_PACKAGE_PREFIX}-gcc-libs"` `"${MINGW_PACKAGE_PREFIX}-gcc-libgfortran"` in *depends* entries
+ - The *pkgver* entry reflects the actual package version, while *pkgrel* is the build number (start counting from 1, reset at each release)
+ - The *pkgdesc* entry should contain `(mingw-w64)` for packages build against MinGW.
+ - The `build()` and `package()` function are the most important hooks to define for creating a package.
+ - Always add a comment line with yourself as maintainer to the `PKGBUILD`
+ - For building Fortran packages you have to have `"${MINGW_PACKAGE_PREFIX}-gcc-fortran"` in your *makedepends* entries and both `"${MINGW_PACKAGE_PREFIX}-gcc-libs"` `"${MINGW_PACKAGE_PREFIX}-gcc-libgfortran"` in *depends* entries
 
 ```bash
 # Maintainer: Sebastian Ehlert <awvwgk@disroot.org>
@@ -67,7 +67,7 @@ package() {
 ```
 
 Save the above file as `PKGBUILD`.
-In the same directory you can start `makepkg` to build the package:
+In the same directory you can now start `makepkg` to build the package:
 
 ```
 ❯ MINGW_ARCH=mingw64 makepkg-mingw --syncdeps --cleanbuild --log --force
@@ -78,3 +78,50 @@ The final package will be placed in the same directory and can be installed with
 ```
 ❯ pacman -U mingw-w64-x86_64-fpm-0.4.0-1-any.pkg.tar.zst
 ```
+
+
+### [Homebrew] (MacOS)
+
+`brew` is a package manager for MacOS.
+The nomenclature for all components in `brew` is oriented at home brewing.
+Package files are called formulas and are written as Ruby classes.
+The final package is called a bottle, individual channels are called taps, the main tap for `brew` is [`homebrew/homebrew-core`](https://github.com/homebrew/homebrew-core).
+
+[Homebrew]: https://brew.sh
+
+### Package file for fpm
+
+This package file will create a binary package for fpm 0.4.0, a few specialties of `brew` toolchain are noted.
+
+ - to set a lower bound on the supported GCC version all lower versions must be marked using *fails_with*.
+ - there is no easy way to get a correct Fortran compiler version, a hacky solution seems to produce it from the C compiler
+
+```ruby
+class Fpm < Formula
+  desc "Fortran Package Manager (fpm)"
+  homepage "https://fpm.fortran-lang.org"
+  url "https://github.com/fortran-lang/fpm/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "6c1574273164f859591547b7aae3b2d39471cf8a1d901cf1e453e607fbe9757a"
+  license "MIT"
+
+  depends_on "curl" => :build
+  depends_on "gcc" # for gfortran
+  fails_with gcc: "4"
+  fails_with gcc: "5"
+  fails_with gcc: "6"
+  fails_with :clang
+
+  def install
+    # ENV.fc is not defined and setting it up with ENV.fortran will yield default gfortran
+    ENV["FC"] = ENV.cc.gsub(/gcc/, "gfortran")
+    # Compile arguments need some tweaking
+    system "./install.sh", "--prefix=#{prefix}"
+  end
+
+  test do
+    system "#{bin}/fpm", "--version"
+  end
+end
+```
+
+A comprehensive guide to get started with packaging for `brew` can be found [here](https://docs.brew.sh/Formula-Cookbook).
