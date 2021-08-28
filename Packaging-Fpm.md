@@ -80,7 +80,7 @@ The final package will be placed in the same directory and can be installed with
 ```
 
 
-### [Homebrew] (MacOS)
+## [Homebrew] (MacOS)
 
 `brew` is a package manager for MacOS.
 The nomenclature for all components in `brew` is oriented at home brewing.
