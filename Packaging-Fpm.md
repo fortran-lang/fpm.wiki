@@ -80,6 +80,75 @@ The final package will be placed in the same directory and can be installed with
 ```
 
 
+### Package fpm from git
+
+It is possible to package directly from version controlled repositories, while discouraged in the actual distribution, using git packaged version can be practical for personal use.
+
+A few notes about packages build from git repositories:
+
+ - The `-git` suffix is used for the package name
+ - Additional *provides* and *conflicts* entries ensure that the git package cannot be installed when a normal version of the same package is already installed
+ - There is no checksum to test the integrity of the repository, using `'SKIP'` disables the check
+ - The *pkgver* is determined by a function rather than a static entry
+
+```bash
+# Maintainer: Sebastian Ehlert <awvwgk@disroot.org>
+
+_realname=fpm
+pkgbase=mingw-w64-${_realname}
+pkgname="${MINGW_PACKAGE_PREFIX}-${_realname}-git"
+pkgver=0.4.0
+pkgrel=1
+arch=('any')
+mingw_arch=('mingw32' 'mingw64' 'ucrt64')
+pkgdesc="Fortran package manager (mingw-w64)"
+url="https://github.com/fortran-lang/fpm"
+provides=("${MINGW_PACKAGE_PREFIX}-${_realname}")
+conflicts=("${MINGW_PACKAGE_PREFIX}-${_realname}")
+depends=("${MINGW_PACKAGE_PREFIX}-gcc-libs" "${MINGW_PACKAGE_PREFIX}-gcc-libgfortran" "git")
+makedepends=("${MINGW_PACKAGE_PREFIX}-gcc-fortran" "${MINGW_PACKAGE_PREFIX}-curl")
+options=('strip')
+license=('MIT')
+source=(${_realname}-git::"git+https://github.com/fortran-lang/fpm.git#branch=master")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${_realname}-git"
+  _parent_ver=$(git describe --tags --abbrev=0 | sed 's/\([^-]*-\)g/r\1/;s/-//g' | tr -d '[:alpha:]' )
+  printf "%s.r%s.%s" \
+         "${_parent_ver}" \
+         "$(git rev-list --count HEAD)" \
+         "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "${_realname}-git"
+  local _build="build_${CARCH}"
+  local _fc="${MINGW_PREFIX}/bin/gfortran"
+
+  FC="${_fc}" ./install.sh --prefix="${_build}"
+}
+
+package() {
+  cd "${_realname}-git/build_${CARCH}"
+  install -Dm755 bin/fpm "${pkgdir}"${MINGW_PREFIX}/bin/fpm
+}
+```
+
+As before save the above file as `PKGBUILD`.
+In the same directory you can now start `makepkg` to build the package:
+
+```
+❯ MINGW_ARCH=mingw64 makepkg-mingw --syncdeps --cleanbuild --log --force
+```
+
+The final package will be placed in the same directory and can be installed with `pacman` using:
+
+```
+❯ pacman -U mingw-w64-x86_64-fpm-git-0.4.0-r*-g*-1-any.pkg.tar.zst
+```
+
+
 ## [Homebrew] (MacOS)
 
 `brew` is a package manager for MacOS.
