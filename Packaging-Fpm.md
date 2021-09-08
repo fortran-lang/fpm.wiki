@@ -109,7 +109,7 @@ depends=("${MINGW_PACKAGE_PREFIX}-gcc-libs" "${MINGW_PACKAGE_PREFIX}-gcc-libgfor
 makedepends=("${MINGW_PACKAGE_PREFIX}-gcc-fortran" "${MINGW_PACKAGE_PREFIX}-curl")
 options=('strip')
 license=('MIT')
-source=(${_realname}-git::"git+https://github.com/fortran-lang/fpm.git#branch=master")
+source=(${_realname}-git::"git+https://github.com/fortran-lang/fpm.git#branch=main")
 sha256sums=('SKIP')
 
 pkgver() {
