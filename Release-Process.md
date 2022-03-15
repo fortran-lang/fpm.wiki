@@ -28,6 +28,25 @@ After creating the release there is still work to be done.
 
 Additionally to GitHub's release notification the release should be announced at the Fortran-lang discourse and via the @fortranlang Twitter account.
 
+
+### Fpm documentation
+
+Add a new post with the release notes to the [fpm documentation](https://fpm.fortran-lang.org), by creating a new post in the [news directory](https://github.com/fortran-lang/fpm-docs/tree/main/pages/news).
+The front matter of the post is formatted as
+
+```markdown
+---
+author: ...
+date: YYYY-MM-DD
+category: release
+...
+
+# Fpm version <version> released
+```
+
+The post is translatable like everything in the fpm documentation, make sure to ping the translators.
+
+
 ### Conda-forge package
 
 We package fpm on conda-forge.
@@ -55,3 +74,33 @@ conda smithy rerender
 ```
 
 If you don't have mamba, you can also use conda for the command, but it is better to simply install mamba first.
+
+
+### MSYS2 package
+
+We package fpm for Windows with the MSYS2 toolchain.
+To update the MSYS2 package fork the [MINGW-packages](https://github.com/msys2/MINGW-packages) repository.
+Updating the package file (`mingw-w64-fpm/PKGBUILD`) can be done in the GitHub web interface or by cloning the repository, make sure to create a branch in your fork for this purpose.
+
+The following steps should be sufficient for updating
+
+1. Download the source tarball from the release tag
+2. Get its SHA256 checksum
+3. Update the version number and the checksum in the recipe and reset the `pkgrel` number to 1 if necessary
+4. Create a new PR against the main repository
+5. Wait for the maintainers to approve and merge
+
+The MSYS2 maintainer will sign the package and upload it to the package mirror, this can take several hours.
+
+
+### Spack package
+
+We package fpm with spack.
+To update the spack package fork the [spack](https://github.com/spack/spack) repository.
+The package file can be found in `var/spack/repos/builtin/packages/fpm/package.py`.
+
+1. Download the source tarball from the release tag
+2. Get its SHA256 checksum
+3. Add the new version the package file
+4. Create a new PR against the main repositories `develop` branch
+5. Wait for the maintainers to approve and merge
