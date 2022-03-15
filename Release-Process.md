@@ -86,7 +86,7 @@ The following steps should be sufficient for updating
 
 1. Download the source tarball from the release tag
 2. Get its SHA256 checksum
-3. Update the version number and the checksum in the recipe and reset the `pkgrel` number to 1 if necessary
+3. Update the version number and the checksum in the package file and reset the `pkgrel` number to 1 if necessary
 4. Create a new PR against the main repository
 5. Wait for the maintainers to approve and merge
 
@@ -104,3 +104,21 @@ The package file can be found in `var/spack/repos/builtin/packages/fpm/package.p
 3. Add the new version the package file
 4. Create a new PR against the main repositories `develop` branch
 5. Wait for the maintainers to approve and merge
+
+
+### Homebrew tap
+
+A custom homebrew tap for fpm is maintained
+To update the homebrew package fork the [tap](https://github.com/awvwgk/homebrew-fpm) repository.
+The package file can be found in `Formula/fpm.rb` and updated in the GitHub web interface or by cloning the repository, make sure to create a branch in your fork for this purpose.
+
+The following steps should be sufficient for updating
+
+1. Download the source tarball from the release tag
+2. Get its SHA256 checksum
+3. Update the version number and the checksum in the formula and remove the revision entry if necessary
+4. Follow the brew commit conventions and use `fpm <version>` as commit message
+5. Create a new PR against the main repository
+6. Wait for the maintainers to approve and add the `pr-pull` label
+
+The new binary package will be automatically published on via a GitHub release tag.
