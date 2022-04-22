@@ -109,7 +109,7 @@ The package file can be found in `var/spack/repos/builtin/packages/fpm/package.p
 ### Homebrew tap
 
 A custom homebrew tap for fpm is maintained
-To update the homebrew package fork the [tap](https://github.com/awvwgk/homebrew-fpm) repository.
+To update the homebrew package fork the [tap](https://github.com/fortran-lang/homebrew-fortran) repository.
 The package file can be found in `Formula/fpm.rb` and updated in the GitHub web interface or by cloning the repository, make sure to create a branch in your fork for this purpose.
 
 The following steps should be sufficient for updating
