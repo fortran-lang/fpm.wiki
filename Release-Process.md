@@ -5,6 +5,7 @@ This guide describes how to create a new fpm release.
 
 ## Release workflow
 
+The release artifact generation in fpm is automated, however to ensure the automation will work, we devised this workflow for creating a test release.
 Important, always use a branch in your fork for the release preparation steps.
 
 0. Make sure to enable GitHub actions on your fork (visit the actions tab, required only once)
@@ -26,7 +27,7 @@ After creating the release there is still work to be done.
 
 ### Announcing the release
 
-Additionally to GitHub's release notification the release should be announced at the Fortran-lang discourse and via the @fortranlang Twitter account.
+Additionally to GitHub's release notification the release should be announced at the [Fortran-lang discourse](https://fortran-lang.discourse.group/) and via the [@fortranlang](https://twitter.com/fortranlang) Twitter account.
 
 
 ### Fpm documentation
@@ -108,7 +109,7 @@ The package file can be found in `var/spack/repos/builtin/packages/fpm/package.p
 
 ### Homebrew tap
 
-A custom homebrew tap for fpm is maintained
+A custom homebrew tap for fpm is maintained.
 To update the homebrew package fork the [tap](https://github.com/fortran-lang/homebrew-fortran) repository.
 The package file can be found in `Formula/fpm.rb` and updated in the GitHub web interface or by cloning the repository, make sure to create a branch in your fork for this purpose.
 
