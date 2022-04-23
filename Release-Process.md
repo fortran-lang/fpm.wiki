@@ -70,8 +70,8 @@ To rerender locally use
 
 ```
 mamba create -n build conda-build conda-smithy conda-forge-pinning -c conda-forge
-conda activate build
-conda smithy rerender
+mamba activate build
+mamba smithy rerender
 ```
 
 If you don't have mamba, you can also use conda for the command, but it is better to simply install mamba first.
