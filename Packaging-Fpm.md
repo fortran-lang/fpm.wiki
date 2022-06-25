@@ -1,5 +1,7 @@
 Non-comprehensive guide on packaging fpm itself and packaging with fpm.
 
+[![Packaging status](https://repology.org/badge/vertical-allrepos/fpm-fortran-package-manager.svg)](https://repology.org/project/fpm-fortran-package-manager/versions)
+
 ## [MSYS2] (Windows)
 
 The MSYS2 project is a packaging ecosystem build around compiling against the MinGW library.
