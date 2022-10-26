@@ -123,3 +123,8 @@ The following steps should be sufficient for updating
 6. Wait for the maintainers to approve and add the `pr-pull` label
 
 The new binary package will be automatically published on via a GitHub release tag.
+
+
+### Winget package
+
+TODO: needs further information on updating procedure.
