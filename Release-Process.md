@@ -172,9 +172,14 @@ If you doesn't have PowerShell, you can also manually copy these files from a ol
 
 #### Test manifests
 
-Manifest test will be automaticlly done by `YamlCreate.ps1`, or you can manually do it by `winget validate <path-to-manifest>`, where `<path-to-manifest>` is directory of the manifest like `manifests/f/FortranLang/fpm/<version>/`.
+Manifest test will be automaticlly done by `YamlCreate.ps1`, or you can manually do it.
 
-Then, you can install it locally using `winget install -m <path-to-manifest>`, and test it.
+```pwsh
+# validate the package
+winget validate manifests/f/FortranLang/fpm/<version>
+# install the package locally
+winget install -m manifests/f/FortranLang/fpm/<version>
+```
 
 #### Submit Pull Request
 
