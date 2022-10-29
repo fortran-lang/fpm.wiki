@@ -127,4 +127,65 @@ The new binary package will be automatically published on via a GitHub release t
 
 ### Winget package
 
-TODO: needs further information on updating procedure.
+We also package fpm for Windows with winget. 
+
+#### Setup repository
+
+Firstly, clone the [winget-pkgs](https://github.com/microsoft/winget-pkgs) repository, and create a fork for it.
+
+```pwsh
+git clone https://github.com/microsoft/winget-pkgs --depth 1
+cd winget-pkgs
+
+# gh is GitHub's command line tool.
+# this command sets remote `origin` to your fork,
+# and add an `upstream` remote.
+gh repo fork --remote
+```
+
+#### Create a branch in fork
+
+Create a new branch for the fork.
+
+```pwsh
+git fetch upstream
+git checkout -b fpm-<version> upstream/master
+```
+
+#### Author manifests
+
+If you are using Windows or have PowerShell installed, you can use [`YamlCreate.ps1`](https://github.com/microsoft/winget-pkgs/#using-the-yamlcreateps1) to automate the update process.
+Just run following command to create new manifests, replace `<version>` with the new version number.
+
+```pwsh
+.\Tools\YamlCreate.ps1 -PackageIdentifier FortranLang.fpm -PackageVersion <version> -Mode 2 -AutoUpgrade
+```
+
+The script will ask you for the new download url. It should be something like `https://github.com/fortran-lang/fpm/releases/download/v<version>/fpm-<version>-windows-x86_64.exe`, which you can find from our release page.
+Then, the script will download installer, calculate hash and create files under `./manifests/f/FortranLang/fpm/<version>/` automagicly.
+
+After these files are generated, you can optinally add `ReleaseNotesUrl` into `FortranLang.fpm.yaml`, and add `ReleaseDate` into `FortranLang.fpm.installer.yaml`.
+
+If you doesn't have PowerShell, you can also manually copy these files from a old version, and manually edit the download url and its hash.
+
+> **Note** Currently Windows Package Manager Manifest Creator (wingetcreate.exe) [cannot](https://github.com/microsoft/winget-create/issues/302) parse portable package, so we can't use that.
+
+#### Test manifests
+
+Manifest test will be automaticlly done by `YamlCreate.ps1`, or you can manually do it by `winget validate <path-to-manifest>`, where `<path-to-manifest>` is directory of the manifest like `manifests/f/FortranLang/fpm/<version>/`.
+
+Then, you can install it locally using `winget install -m <path-to-manifest>`, and test it.
+
+#### Submit Pull Request
+
+After you validated and tested the new package, it's time to submit a pull request.
+
+```pwsh
+git add manifests/f/FortranLang/fpm/0.7.0/
+git commit -m 'New version: FortranLang.fpm version <version>'
+
+# gh is GitHub's command line tool.
+# this command creates a pull request (PR) to upstream
+# and use commit title/body as PR info 
+gh pr create --fill
+```
