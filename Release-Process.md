@@ -166,7 +166,7 @@ Then, the script will download installer, calculate hash and create files under 
 
 After these files are generated, you need to manually edit `LicenseUrl` in `FortranLang.fpm.locale.en-US.yaml`. You can optinally add `ReleaseNotesUrl` into `FortranLang.fpm.locale.en-US.yaml`, and add `ReleaseDate` into `FortranLang.fpm.installer.yaml`.
 
-If you doesn't have PowerShell, you can also manually copy these files from a old version, and manually edit the download url and its hash.
+If you doesn't have PowerShell, you can also manually copy these files from an old version, and manually edit the download url and its hash.
 
 > **Note** Currently Windows Package Manager Manifest Creator (wingetcreate.exe) [cannot](https://github.com/microsoft/winget-create/issues/302) parse portable package, so we can't use that.
 
