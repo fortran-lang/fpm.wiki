@@ -164,7 +164,7 @@ Just run following command to create new manifests, replace `<version>` with the
 The script will ask you for the new download url. It should be something like `https://github.com/fortran-lang/fpm/releases/download/v<version>/fpm-<version>-windows-x86_64.exe`, which you can find from our release page.
 Then, the script will download installer, calculate hash and create files under `./manifests/f/FortranLang/fpm/<version>/` automagicly.
 
-After these files are generated, you can optinally add `ReleaseNotesUrl` into `FortranLang.fpm.yaml`, and add `ReleaseDate` into `FortranLang.fpm.installer.yaml`.
+After these files are generated, you need to manually edit `LicenseUrl` in `FortranLang.fpm.locale.en-US.yaml`. You can optinally add `ReleaseNotesUrl` into `FortranLang.fpm.locale.en-US.yaml`, and add `ReleaseDate` into `FortranLang.fpm.installer.yaml`.
 
 If you doesn't have PowerShell, you can also manually copy these files from a old version, and manually edit the download url and its hash.
 
