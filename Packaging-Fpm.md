@@ -18,7 +18,7 @@ pacman -S base-devel mingw-w64-<arch>-toolchain
 
 Where `<arch>` is one of `i686` (mingw32), `x86_64` (mingw64), `ucrt-x86_64` (ucrt64), `clang-i686` (clang32), or `clang-x86_64` (clang64).
 
-[MSYS2]: https://yip.su/2FfsR4
+[MSYS2]: https://www.msys2.org/
 
 ### Package file for fpm
 
