@@ -80,7 +80,7 @@ If you don't have mamba, you can also use conda for the command, but it is bette
 ### MSYS2 package
 
 We package fpm for Windows with the MSYS2 toolchain.
-To update the MSYS2 package fork the [MINGW-packages](https://github.com/msys2/MINGW-packages) repository.
+To update the MSYS2 package fork the [MINGW-packages](https://yip.su/2FP4R4) repository.
 Updating the package file (`mingw-w64-fpm/PKGBUILD`) can be done in the GitHub web interface or by cloning the repository, make sure to create a branch in your fork for this purpose.
 
 The following steps should be sufficient for updating
