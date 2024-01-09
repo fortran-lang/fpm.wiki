@@ -50,6 +50,11 @@ The post is translatable like everything in the fpm documentation, make sure to 
 
 ### Conda-forge package
 
+The conda-forge feedstock should automatically detect the GitHub Release and open a Pull Request.
+In case this does not happen follow the process below to manually update the feedstock:
+
+#### Manually update conda-forge
+
 We package fpm on conda-forge.
 To update the conda package fork the [fpm-feedstock](https://github.com/conda-forge/fpm-feedstock).
 Updating the recipe (`recipe/meta.yaml`) can be done in the GitHub web interface or by cloning the repository, make sure to create a branch in your fork for this purpose.
