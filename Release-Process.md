@@ -9,7 +9,7 @@ The release artifact generation in fpm is automated, however to ensure the autom
 Important, always use a branch in your fork for the release preparation steps.
 
 0. Make sure to enable GitHub actions on your fork (visit the actions tab, required only once)
-1. Bump the version in `fpm.toml` and in the CLI output in `src/fpm_command_line.f90`
+1. Bump the version in `fpm.toml` and in the CLI output in `src/fpm/fpm_release.F90`
 2. Create a new test release *in your fork*, the release tag is always prefixed, *i.e.* version `0.4.0` is tagged as `v0.4.0`.
 3. Wait for the workflow to publish the release artifacts to your test release tag
 4. Open a PR against the main repository:
